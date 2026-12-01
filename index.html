@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кинозал «Красный Занавес»</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="ticker"><span>★ ДОБРО ПОЖАЛОВАТЬ В КИНОЗАЛ ★ СЕАНС НАЧИНАЕТСЯ ПРЯМО СЕЙЧАС ★ ИЩИ ЛЮБОЕ КИНО ★ ПОПКОРН БЕСПЛАТНО ★</span></div>
+
+  <header class="banner">
+    <div class="bulbs"></div>
+    <h1>Кинозал «Красный Занавес»</h1>
+    <p>Лучшее кино всех времён · Вход свободный · Билеты не нужны</p>
+    <div class="bulbs"></div>
+  </header>
+
+  <nav class="tabs">
+    <a href="#">Афиша</a>
+    <a href="#">Поиск</a>
+    <a href="#">Хиты</a>
+    <a href="#">Гостевая</a>
+  </nav>
+
+  <div class="page">
+
+    <aside class="side">
+      <div class="box">
+        <div class="avatar">🎬</div>
+        <p>Киноман: <b>Гость</b></p>
+        <p>Зал: <b>Красный</b></p>
+        <p>Год: <b>1977</b></p>
+      </div>
+
+      <div class="box">
+        <h3>Жанры</h3>
+        <button class="genre" data-q="comedy">Комедия</button>
+        <button class="genre" data-q="drama">Драма</button>
+        <button class="genre" data-q="horror">Ужасы</button>
+        <button class="genre" data-q="romance">Мелодрама</button>
+        <button class="genre" data-q="space">Фантастика</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <form id="form" class="search">
+        <input id="query" type="text" placeholder="Название по-английски, напр. Titanic" required>
+        <button type="submit">НАЙТИ</button>
+      </form>
+
+      <p id="status" class="status">Введи название и жми «Найти»</p>
+      <div id="results"></div>
+    </main>
+
+  </div>
+
+  <footer>★ ★ ★ Данные: iTunes Search API ★ ★ ★</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
