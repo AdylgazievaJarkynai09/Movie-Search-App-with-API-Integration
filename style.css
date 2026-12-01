@@ -1,0 +1,228 @@
+/* === Цвета: меняй только здесь === */
+:root {
+  --cherry: #9b1626;       /* вишнёвый красный */
+  --cherry-dark: #6e0f1b;  /* фон страницы */
+  --cherry-deep: #4a0a12;  /* тени */
+  --gold: #ffd23f;         /* жёлтые подсветки */
+  --paper: #fff;           /* светлые блоки */
+  --paper-2: #f3f1f1;      /* боковые панели */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #3b0a0a;
+  background: var(--cherry-dark);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(0,0,0,.12) 0 12px, transparent 12px 24px);
+}
+
+/* бегущая строка */
+.ticker {
+  background: #000;
+  color: var(--gold);
+  font-family: "Courier New", monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  border-bottom: 3px dashed var(--gold);
+}
+.ticker span {
+  display: inline-block;
+  padding: 6px 0;
+  padding-left: 100%;
+  animation: run 20s linear infinite;
+}
+@keyframes run { to { transform: translateX(-100%); } }
+
+/* шапка */
+.banner {
+  max-width: 960px;
+  margin: 20px auto 0;
+  padding: 14px;
+  text-align: center;
+  background: var(--cherry);
+  border: 6px double var(--gold);
+  border-radius: 20px 20px 0 0;
+  color: #fff;
+  box-shadow: 0 0 0 4px #000;
+}
+.banner h1 {
+  margin: 8px 0;
+  font-size: 42px;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 #000, 5px 5px 0 var(--cherry-deep);
+  letter-spacing: 2px;
+  animation: blink 2s infinite;
+}
+.banner p { margin: 4px 0 10px; font-style: italic; }
+@keyframes blink { 50% { color: #fff; } }
+
+/* лампочки */
+.bulbs {
+  height: 14px;
+  background: radial-gradient(circle, var(--gold) 4px, transparent 5px) 0 0 / 24px 14px repeat-x;
+  animation: bulbs 1s steps(2) infinite;
+}
+@keyframes bulbs { 50% { opacity: .35; } }
+
+/* вкладки */
+.tabs {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  background: #000;
+  border: 4px solid var(--gold);
+  border-top: 0;
+}
+.tabs a {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: bold;
+  border-right: 2px dotted var(--gold);
+}
+.tabs a:last-child { border-right: 0; }
+.tabs a:hover { background: var(--cherry); color: #fff; }
+
+/* страница */
+.page {
+  max-width: 960px;
+  margin: 0 auto 20px;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: var(--paper);
+  border: 4px solid var(--gold);
+  border-top: 0;
+  box-shadow: 0 0 0 4px #000;
+}
+
+/* боковая колонка */
+.side { width: 190px; flex-shrink: 0; }
+.box {
+  margin-bottom: 16px;
+  padding: 10px;
+  background: var(--paper-2);
+  border: 3px dashed var(--cherry);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.box h3 {
+  margin: 0 0 8px;
+  text-align: center;
+  background: var(--cherry);
+  color: var(--gold);
+  padding: 4px;
+}
+.avatar {
+  font-size: 56px;
+  text-align: center;
+  background: #fff;
+  border: 3px solid var(--cherry);
+  margin-bottom: 8px;
+}
+.genre {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 6px;
+  font: inherit;
+  background: #fff;
+  border: 2px solid var(--cherry);
+  color: var(--cherry);
+  cursor: pointer;
+}
+.genre:hover { background: var(--cherry); color: var(--gold); }
+
+/* основная часть */
+.main { flex: 1; min-width: 0; }
+
+.search { display: flex; gap: 8px; }
+.search input {
+  flex: 1;
+  padding: 10px;
+  font: inherit;
+  border: 3px solid var(--cherry);
+  background: #fff;
+}
+.search button {
+  padding: 10px 18px;
+  font: bold 16px Georgia, serif;
+  color: var(--gold);
+  background: var(--cherry);
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+}
+.search button:active { transform: translate(3px, 3px); box-shadow: none; }
+
+.status {
+  text-align: center;
+  font-style: italic;
+  margin: 14px 0;
+  color: var(--cherry);
+}
+
+/* карточка фильма */
+.movie {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px;
+  background: #fff;
+  border: 3px solid var(--cherry);
+}
+.movie img {
+  width: 100px;
+  height: 150px;
+  object-fit: cover;
+  border: 3px solid #000;
+  flex-shrink: 0;
+}
+.movie h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: var(--cherry);
+  border-bottom: 2px dotted var(--gold);
+}
+.movie .meta { font-size: 13px; color: var(--cherry-dark); margin: 4px 0; }
+.movie p { margin: 4px 0; font-size: 14px; line-height: 1.4; }
+.movie a { color: var(--cherry); font-weight: bold; }
+
+footer {
+  text-align: center;
+  padding: 14px;
+  color: var(--gold);
+  font-family: "Courier New", monospace;
+}
+
+/* === МОБИЛЬНАЯ ВЕРСИЯ (телефоны) === */
+@media (max-width: 700px) {
+  .banner { margin: 10px 8px 0; padding: 8px; border-width: 5px; }
+  .banner h1 { font-size: 26px; letter-spacing: 0; }
+  .banner p { font-size: 13px; }
+
+  .tabs { margin: 0 8px; overflow-x: auto; }
+  .tabs a { flex: none; padding: 10px 14px; }
+
+  .page { flex-direction: column; margin: 0 8px 14px; padding: 10px; gap: 10px; }
+  .side { width: 100%; }
+
+  /* профиль прячем, жанры — лента вбок */
+  .side .box:first-child { display: none; }
+  .side .box { margin: 0; display: flex; gap: 8px; overflow-x: auto; align-items: center; }
+  .side .box h3 { flex-shrink: 0; }
+  .genre { flex-shrink: 0; width: auto; margin: 0; padding: 0 14px; height: 40px; }
+
+  /* крупные элементы для пальца */
+  .search input { height: 48px; font-size: 16px; }
+  .search button { height: 48px; padding: 0 14px; }
+
+  .movie img { width: 82px; height: 123px; }
+  .movie h2 { font-size: 16px; }
+  .movie a { display: inline-block; padding: 6px 0; }
+}
